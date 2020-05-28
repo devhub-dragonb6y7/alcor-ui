@@ -89,7 +89,6 @@ export default {
   },
 
   computed: {
-    ...mapGetters('chain', ['rpc', 'scatter']),
     ...mapGetters(['user'])
   },
 
