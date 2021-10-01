@@ -2,22 +2,23 @@
 .el-card.resource-page-card
     .header
         i.el-icon-present
-        span.text {{renderType}}
+        span.text {{ renderType }}
     .main
       .input-label
         .dot.green
         span CPU {{renderType}} Amount
-      el-input
+      el-input(v-model="CPU" @change="toFixed")
+        span(slot="suffix").mr-1 {{ network.baseToken.symbol }}
       .percentages-container
-        AlcorButton 25%
-        AlcorButton 50%
-        AlcorButton 75%
-        AlcorButton 100%
+        AlcorButton(@click="setCPUpercent(25)") 25%
+        AlcorButton(@click="setCPUpercent(50)") 50%
+        AlcorButton(@click="setCPUpercent(75)") 75%
+        AlcorButton(@click="setCPUpercent(100)") 100%
       .divider
       .input-label
         .dot.red
         span NET {{renderType}} Amount
-      el-input
+      el-input(v-model="NET")
       .percentages-container
         AlcorButton 25%
         AlcorButton 50%
@@ -29,6 +30,7 @@
 </template>
 
 <script>
+import { mapState, mapGetters } from 'vuex'
 import AlcorButton from '@/components/AlcorButton.vue'
 import SSpacer from '@/components/SSpacer.vue'
 export default {
@@ -38,9 +40,34 @@ export default {
     SSpacer
   },
   props: ['isStake'],
+
+  data: () => {
+    return {
+      CPU: 0,
+      NET: 0
+    }
+  },
+
   computed: {
+    ...mapState(['user', 'account', 'network']),
+    ...mapGetters({
+      systemBalance: 'systemBalance',
+    }),
+
     renderType() {
       return this.isStake ? 'Stake' : 'Unstake'
+    }
+  },
+
+  methods: {
+    setCPUpercent(percent) {
+      const balance = (parseFloat(this.systemBalance) / 100) * percent
+      this.CPU = balance
+      this.toFixed()
+    },
+
+    toFixed() {
+      this.CPU = parseFloat(this.CPU).toFixed(this.network.baseToken.precision)
     }
   }
 }
