@@ -25,7 +25,8 @@
       p.validation-name (12 Characters max)
         span.color-red *
       input(:type="'text'")
-      .create-schema-btn Create Schema
+      nuxt-link(:to='"/nft-market/schemaview"' :exact="true")
+        .create-schema-btn Create Schema
     .add-attribute
       .add-attribute_header
         .row.add-attribute_header.d-flex
