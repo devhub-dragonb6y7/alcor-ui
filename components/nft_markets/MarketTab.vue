@@ -16,7 +16,11 @@
       img.me-1(:src='data.filterIcon', alt='')
       p Filter
     button.btn.btn-collection.w-100.mb-1.d-flex.align-items-center(
-      href='#',
+      @click='() => handleCollection("")'
+    )
+      img(src='~/assets/images/default.png')
+      p.ml-1.flex-fill.text-left.collection-name All
+    button.btn.btn-collection.w-100.mb-1.d-flex.align-items-center(
       v-for='(item, index) in collectionData',
       :key='index',
       @click='() => handleCollection(item.collection_name)'
@@ -125,7 +129,7 @@
       border: 0;
       box-shadow: none !important;
       outline: none !important;
-      color: #bec6cb;
+      color: var(--color-text-primary);
       background: transparent !important;
     }
     .dropdown-menu {
@@ -155,7 +159,7 @@ export default {
     'collectionData',
     'handleCollection',
     'searchValue',
-    'handleSearchValue'
+    'handleSearchValue',
   ],
   data() {
     return {
