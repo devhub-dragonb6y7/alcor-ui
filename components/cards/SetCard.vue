@@ -1,12 +1,11 @@
 <template lang="pug">
-card
+card.set
   asset-card-image.main-img(:template="data")
-  .d-flex.justify-content-center.gap-8.p-2
+  .d-flex.justify-content-center.gap-8
     .fs-24.color-action {{ data.collection_name }}
-    img.success-icon(src='~/assets/images/check_circle.svg', alt='')
 
   .w-100(slot="footer")
-    alcor-button.w-100(outline @click="") View Collection
+    alcor-button.w-100(outline @click="") View Set
 
 </template>
 
@@ -22,8 +21,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.success-icon {
-  width: 20px
+.set {
+  width: 304px;
 }
 </style>
 
