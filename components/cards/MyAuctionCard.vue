@@ -5,14 +5,15 @@ card.listing-card
   .p-2
     .d-flex.justify-content-between
       .d-flex.align-items-center.gap-4.w-50
-        .fs-12.disable.text-truncate {{ data.collection.name }} asdasdasd
+        .fs-12.disable.text-truncate {{ data.collection.name }}
         img.success-icon(src='~/assets/images/check_circle.svg', alt='')
       .fs-12.disable Listed Price
     .d-flex.justify-content-between
-      span {{ data.assets[0].name }}
-      .color-wax {{ listingPrice }} WAX
+      .fs-14.w-50.text-truncate {{ data.assets[0].name }}
+      .fs-14.color-wax {{ listingPrice }} WAX
     .d-flex.justify-content-between
-      span.fs-12.color-action {{ data.assets[0].schema.schema_name }}
+      .fs-12.color-action {{ data.assets[0].schema.schema_name }}
+      .fs-12.color-green ${{ $systemToUSD(listingPrice) }}
   .p-2
     .d-flex.align-items-center.justify-content-between
       .fs-14 {{ timeToEnd }}
