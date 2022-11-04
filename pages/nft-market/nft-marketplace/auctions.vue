@@ -43,7 +43,7 @@ export default {
           sort: this.$route.query?.sorting?.split('-')[0] || null,
           order: this.$route.query?.sorting?.split('-')[1] || null,
           collection_name: this.$route.query?.collection,
-          match: this.$route.query?.match,
+          search: this.$route.query?.match,
           max_template_mint: this.$route.query?.maxMint,
           min_template_mint: this.$route.query?.minMint,
           max_price: this.$route.query?.maxPrice,
