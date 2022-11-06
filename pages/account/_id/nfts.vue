@@ -2,7 +2,7 @@
 #account-id-nfts-layout.d-flex.flex-column.gap-16.mt-2
   .d-flex.align-items-center.gap-24
     input-search(v-model="filters.match")
-    alcor-filters(:filters.sync="filters", :options="options")
+    alcor-filters(:filters.sync="filters", :options="options" :disabled="$route.name.split('___')[0] === 'account-id-nfts-sets'")
     alcor-tabs(:links="true" :tabs="tabs")
   main.account-nft-main
     nuxt-child
@@ -14,6 +14,7 @@ import { mapActions } from 'vuex'
 import AlcorTabs from '~/components/AlcorTabs'
 import AlcorFilters from '~/components/AlcorFilters'
 import InputSearch from '~/components/nft_markets/InputSearch'
+import { sortingOptions } from '~/pages/wallet/nfts/sortingOptions'
 
 export default {
   components: { AlcorTabs, AlcorFilters, InputSearch },
@@ -31,15 +32,7 @@ export default {
     },
     options: {
       collection: null,
-      sorting: [
-        { value: 'transferred', label: 'Transferred (Newest)' },
-        { value: 'transferred-desc', label: 'Transferred (Oldest)' },
-        { value: 'created-asc', label: 'Created (Newest)' },
-        { value: 'created-desc', label: 'Created (Oldest)' },
-        { value: 'minted-asc', label: 'Mint (Highest)' },
-        { value: 'minted-desc', label: 'Mint (Lowest)' },
-        { value: 'name-asc', label: 'Alphabetical (A-Z)' }
-      ]
+      sorting: null
     }
   }),
   computed: {
@@ -59,6 +52,34 @@ export default {
             path: `/account/${this.$route.params.id}/nfts/listings`,
             query: this.filters
           }
+        },
+        {
+          label: 'Auctions',
+          route: {
+            path: `/account/${this.$route.params.id}/nfts/auctions`,
+            query: this.filters
+          }
+        },
+        {
+          label: 'Sold',
+          route: {
+            path: `/account/${this.$route.params.id}/nfts/sold`,
+            query: this.filters
+          }
+        },
+        {
+          label: 'Bought',
+          route: {
+            path: `/account/${this.$route.params.id}/nfts/bought`,
+            query: this.filters
+          }
+        },
+        {
+          label: 'Sets',
+          route: {
+            path: `/account/${this.$route.params.id}/nfts/sets`,
+            query: this.filters
+          }
         }
       ]
     }
@@ -66,16 +87,25 @@ export default {
   watch: {
     refetchProps() {
       this.$router.push({ query: this.filters })
+    },
+    '$route.name'(route) {
+      this.filters.sorting = null
+      this.setSortOptions()
     }
+
   },
   mounted() {
     this.getAccountCollections()
+    this.setSortOptions()
   },
   methods: {
     ...mapActions('api', ['getAccountSpecificStats']),
     async getAccountCollections() {
       const { collections } = await this.getAccountSpecificStats({ account: this.$route.params.id })
       this.options.collection = collections
+    },
+    setSortOptions() {
+      this.options.sorting = sortingOptions[this.$route.name.split('___')[0]]
     }
   }
 }

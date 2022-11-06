@@ -71,7 +71,7 @@
         wave-color='rgba(150, 150, 150, 0.1)',
         :rounded='true'
       )
-      normal-card.pointer(
+      preview-card.pointer(
         v-else
         v-for="item in availableAssets"
         :key="item.asset_id"
@@ -88,12 +88,12 @@
 <script>
 import { mapState, mapActions } from 'vuex'
 import VueSkeletonLoader from 'skeleton-loader-vue'
-import NormalCard from '~/components/nft_markets/NormalCard'
+import PreviewCard from '~/components/cards/PreviewCard'
 import AssetsField from '~/components/nft_markets/AssetsField'
 import AlcorButton from '~/components/AlcorButton'
 
 export default {
-  components: { AssetsField, VueSkeletonLoader, NormalCard, AlcorButton },
+  components: { AssetsField, VueSkeletonLoader, PreviewCard, AlcorButton },
   data: () => ({
     loading: false,
     reciever: '',
@@ -136,7 +136,8 @@ export default {
         : this.transferAssets.push(asset)
     },
     setOptions() {
-      this.reciever = this.context.name
+      this.reciever = this.context.reciever
+      this.context.transferAssets && this.transferAssets.push(...this.context.transferAssets)
     },
     transfer() {
       this.transferNft({ memo: this.memo, reciever: this.reciever, asset_ids: this.transferAssets.map(({ asset_id }) => asset_id) })
