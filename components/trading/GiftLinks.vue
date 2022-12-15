@@ -1,5 +1,5 @@
 <template lang="pug">
-#buy-offers-component
+#gift-links-component
   bread-crumbs
   .d-flex.justify-content-between.align-items-center.mt-3
     .fs-24 Gift Links
@@ -73,8 +73,8 @@ export default {
         {
           label: `Active Gift Links (${this.giftLinks.length})`,
           route: {
-            path: '/trading/buy-offers',
-            hash: `sent${
+            path: '/trading/gift-links',
+            hash: `active${
               this.previewLink ? '-' + this.previewLink.link_id : ''
             }`
           }
