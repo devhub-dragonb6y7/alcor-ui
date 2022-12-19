@@ -1,12 +1,12 @@
 <template lang="pug">
-el-dropdown#alcor-filters-component.d-flex.justify-content-between.align-items-center.pointer(
+el-dropdown#alcor-filters-component.d-flex.justify-content-between.align-items-center(
   placement="bottom-start"
   trigger='click'
   :hideOnClick="false"
   :class="{ active }"
   @visible-change="isActive => this.active = isActive"
 )
-  .d-flex.align-items-center.gap-8.fs-16.button
+  .d-flex.align-items-center.gap-8.fs-16.button.pointer
     i.el-icon-set-up
     span Filter
     i.el-icon-caret-bottom
