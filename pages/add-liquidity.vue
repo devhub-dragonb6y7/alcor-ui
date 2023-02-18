@@ -111,15 +111,15 @@ import {
   tryParseCurrencyAmount,
   parseToken,
   tryParseTick,
-  getPoolBounds
+  getPoolBounds,
+  getTickToPrice
 } from '~/utils/amm'
 
 import {
   Currency, Percent, Token, Pool, Tick, CurrencyAmount,
   Price, Position, FeeAmount, nearestUsableTick, TICK_SPACINGS,
-  TickMath, tickToPrice
+  TickMath
 } from '~/assets/libs/swap-sdk'
-
 
 const DEFAULT_ADD_IN_RANGE_SLIPPAGE_TOLERANCE = new Percent(50, 10000)
 
@@ -139,8 +139,9 @@ export default {
       minPrice: 0,
       maxPrice: 0,
 
-      feeAmountFromUrl: null,
+      feeAmountFromUrl: 3000,
 
+      independentField: 'CURRENCY_A',
       leftRangeTypedValue: '',
       rightRangeTypedValue: '',
 
@@ -175,7 +176,7 @@ export default {
       const feeAmount =
         feeAmountFromUrl && Object.values(FeeAmount).includes(parseFloat(feeAmountFromUrl))
           ? parseFloat(feeAmountFromUrl)
-          : 5000 // FIXME or not?
+          : undefined
 
       return feeAmount
     },
@@ -294,8 +295,8 @@ export default {
       console.log('TRY TICK TO PRICE', { LOWER, UPPER })
 
       return {
-        LOWER: tickToPrice(tokenA, tokenB, LOWER),
-        UPPER: tickToPrice(tokenA, tokenB, UPPER)
+        LOWER: getTickToPrice(tokenA, tokenB, LOWER),
+        UPPER: getTickToPrice(tokenA, tokenB, UPPER)
       }
     },
 
@@ -379,15 +380,46 @@ export default {
       //currencyIdB,
       //feeAmount: feeAmountFromUrl,
       //tokenId,
+
+      // TODO щас разбираемся с этим
+      //if (
+      //  parsedQs.minPrice &&
+      //  typeof parsedQs.minPrice === 'string' &&
+      //  parsedQs.minPrice !== leftRangeTypedValue &&
+      //  !isNaN(parsedQs.minPrice as any)
+      //) {
+      //  onLeftRangeInput(parsedQs.minPrice)
+      //}
+
+      //if (
+      //  parsedQs.maxPrice &&
+      //  typeof parsedQs.maxPrice === 'string' &&
+      //  parsedQs.maxPrice !== rightRangeTypedValue &&
+      //  !isNaN(parsedQs.maxPrice as any)
+      //) {
+      //  onRightRangeInput(parsedQs.maxPrice)
+      //}
       return 0
     },
 
+    // TODO
+    //const handleFeePoolSelect = useCallback(
+    //  (newFeeAmount: FeeAmount) => {
+    //    onLeftRangeInput('')
+    //    onRightRangeInput('')
+    //    navigate(`/add/${currencyIdA}/${currencyIdB}/${newFeeAmount}`)
+    //  },
+    //  [currencyIdA, currencyIdB, navigate, onLeftRangeInput, onRightRangeInput]
+    //)
+
     onLeftRangeInput(value) {
       console.log('onLeftRangeInput', value)
+      this.leftRangeTypedValue = value
     },
 
     onRightRangeInput(value) {
       console.log('onRightRangeInput', value)
+      this.rightRangeTypedValue = value
     },
 
     //CURRENCY_A
