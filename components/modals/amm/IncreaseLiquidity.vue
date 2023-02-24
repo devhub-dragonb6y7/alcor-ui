@@ -6,7 +6,7 @@
 
   //append-to-body
   el-dialog.increase-liquidity(
-    title="Select Token"
+    title="Increase Liquidity"
     :visible="visible"
     @close="visible = false"
 
