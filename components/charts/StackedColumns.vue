@@ -150,7 +150,7 @@ export default {
           show: true,
           offsetX: -10,
           formatter: (v) => {
-            return '$' + v
+            return '$' + v.toFixed(2)
           },
           style: {
             colors: 'var(--text-disable)',
