@@ -11,8 +11,6 @@ el-table(:data="tableData").analytics-table.analytics-top-pool-table
         )
         span.name WAX
         span.tag.fs-12 0.3%
-  el-table-column(label="Price")
-    template(#default="") $558,001.05
   el-table-column(label="Network")
     template(#default="")
       .d-flex.align-items-center.gap-4
