@@ -80,11 +80,11 @@ export default {
     },
     selectedNetwork: {
       set (chain) {
-        return this[this.isSource ? 'setSourceName' : 'setDestinationName'](chain)
+        return this.setSourceName(chain)
       },
 
       get () {
-        return this.$store.state.ibcBridge[this.isSource ? 'sourceName' : 'destinationName']
+        return this.$store.state.ibcBridge.sourceName
       }
     },
     ...mapState(['user']),
